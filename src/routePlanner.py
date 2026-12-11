@@ -43,6 +43,15 @@ def plan_route(start_address, end_address, output_file="route_map.html"):
     output_file (str): 
         The name of the output HTML file to save the route map.
 
+    Attributes
+    ----------
+    PLACE (str):
+        The location for which to download street network data.
+    DEFAULT_SPEEDS (dict):
+        Typical city speed limits (km/h) for roads with no posted "maxspeed" tag.
+    INTERSECTION_DELAY (int):
+        Rough average time (seconds) lost at each intersection for stop signs and lights.
+
     Returns
     -------
     None
