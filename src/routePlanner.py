@@ -11,7 +11,7 @@ import osmnx as ox
 import networkx as nx
 import folium
 
-ox.settings.log_console = True # Useful for debugging
+ox.settings.log_console = False # Useful for debugging
 
 PLACE = 'Sioux City, Iowa, USA'
 
