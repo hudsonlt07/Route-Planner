@@ -34,16 +34,16 @@ def plan_route(start_address, end_address, output_file="route_map.html"):
     """
     Plans a route between two addresses and saves the route map to an HTML file.
 
-    Parameters:
-    -----------
+    Parameters
+    ----------
     start_address (str): The starting address.
 
     end_address (str): The destination address.
 
     output_file (str): The name of the output HTML file to save the route map.
 
-    Returns:
-    --------
+    Returns
+    -------
     None
     """
     # Download street network data for a specific location
