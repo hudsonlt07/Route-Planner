@@ -36,11 +36,12 @@ def plan_route(start_address, end_address, output_file="route_map.html"):
 
     Parameters
     ----------
-    start_address (str): The starting address.
-
-    end_address (str): The destination address.
-
-    output_file (str): The name of the output HTML file to save the route map.
+    start_address (str):
+        The starting address.
+    end_address (str): 
+        The destination address.
+    output_file (str): 
+        The name of the output HTML file to save the route map.
 
     Returns
     -------
