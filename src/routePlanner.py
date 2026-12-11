@@ -11,7 +11,7 @@ import osmnx as ox
 import networkx as nx
 import folium
 
-ox.settings.log_console = False # Useful for debugging
+ox.settings.log_console = True # Useful for debugging
 
 PLACE = 'Sioux City, Iowa, USA'
 
@@ -28,7 +28,36 @@ DEFAULT_SPEEDS = {
 
 # Rough average time (seconds) lost at each intersection for stop signs and lights
 INTERSECTION_DELAY = 10
+TRAIN_DELAY = 120
 
+def avoid_train_crossings(G, trains):
+    """
+    Add time to roads that cross train tracks so routes avoid them.
+    
+    Parameters
+    ----------
+    G (networkx.DiGraph):
+        The graph representing the street network.
+    trains (geopandas.GeoDataFrame):
+        A GeoDataFrame containing the train tracks.
+
+    Attributes
+    ----------
+    TRAIN_DELAY (int):
+        The time (in seconds) to add to roads that cross train tracks.
+
+    Returns
+    -------
+    networkx.DiGraph:
+        The updated graph with added travel times.
+    """
+    tracks = trains.union_all()
+    roads = ox.graph_to_gdfs(G, nodes=False)
+    if 'bridge' in roads:
+        roads = roads[roads['bridge'].isna()]   # bridges go over the tracks, no wait
+    for u, v, k in roads[roads.intersects(tracks)].index:
+        G.edges[u, v, k]['travel_time'] += TRAIN_DELAY
+    return G
 
 def plan_route(start_address, end_address, output_file="route_map.html"):
     """
@@ -61,7 +90,7 @@ def plan_route(start_address, end_address, output_file="route_map.html"):
     G = ox.routing.add_edge_speeds(G, hwy_speeds=DEFAULT_SPEEDS)
     G = ox.routing.add_edge_travel_times(G)
     trains = ox.features_from_place(PLACE, tags={'railway': 'rail'})
-
+    G = avoid_train_crossings(G, trains)
     start_lat, start_lon = ox.geocode(start_address)
     end_lat, end_lon = ox.geocode(end_address)
 
